@@ -18,7 +18,7 @@ permissions: {}
 env:
   # Must equal the engineVersion in modules/release/dagger.json at the MODULE tag: raise both together.
   DAGGER_VERSION: "0.21.12"
-  MODULE: gitlab.infra.adifoundation.ai/shared/ci/dagger-modules.git/modules/release@v3.1.0
+  MODULE: gitlab.sre.ideasoft.io/shared/ci/dagger-modules.git/modules/release@v3.1.0
 
 jobs:
   preview:
@@ -50,7 +50,7 @@ jobs:
       - name: Allow access to dagger-modules
         run: |
           # shellcheck disable=SC2016
-          git config --global credential.https://gitlab.infra.adifoundation.ai.helper \
+          git config --global credential.https://gitlab.sre.ideasoft.io.helper \
             '!f() { test "$1" = get && printf "username=%s\npassword=%s\n" "$DM_USER" "$DM_TOKEN"; }; f'
 
       - name: Plan and comment
@@ -89,7 +89,7 @@ jobs:
       - name: Allow access to dagger-modules
         run: |
           # shellcheck disable=SC2016
-          git config --global credential.https://gitlab.infra.adifoundation.ai.helper \
+          git config --global credential.https://gitlab.sre.ideasoft.io.helper \
             '!f() { test "$1" = get && printf "username=%s\npassword=%s\n" "$DM_USER" "$DM_TOKEN"; }; f'
 
       # The App must be allowed by the v* tag ruleset. A tag pushed with GITHUB_TOKEN
